@@ -1,0 +1,77 @@
+import pygame
+import random
+
+pygame.init()
+
+WINDOWS_WEIGHT = 600
+WINDOWS_HEIGHT = 600
+BACKGROUND_COLOR = (135, 206, 250) #0 - 255
+clock = pygame.time.Clock()
+radius = 30
+
+screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+
+
+info = pygame.display.Info()
+width, height = info.current_w, info.current_h
+
+rect_position = pygame.math.Vector2(250, 400)
+
+
+screen = pygame.display.set_mode((WINDOWS_WEIGHT, WINDOWS_HEIGHT))
+
+pygame.display.set_caption("SUPER APP")
+
+running = True
+
+last_movie_time = 0
+
+
+
+
+while running:
+    current_time = pygame.time.get_ticks()
+    if current_time - last_movie_time >= 1000:
+        # print("OK!")
+        # print(f"IF {last_movie_time=} {current_time=}")
+        rect_position.x = random.randint(radius, WINDOWS_WEIGHT - radius)
+        rect_position.y = random.randint(radius, WINDOWS_HEIGHT - radius)
+        last_movie_time = current_time
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_RETURN:
+                rect_position +=  pygame.math.Vector2(50, 0)
+            if event.key == pygame.K_SPACE:
+                print("SPACE")
+                for _ in range(0, 250):
+                    #pygame.draw.rect(screen, (0, 0, 255), (rect_position.x + 100, rect_position.y + 100, 5, 5))
+                    pygame.draw.circle(screen, (255, 0, 0), (rect_position.x + 25, rect_position.y - _), 5)
+                    if _ > 200:
+                        pygame.draw.circle(screen, (255, 0, 0), (rect_position.x + 25, rect_position.y - 250), 50)
+                    pygame.display.flip()
+                    screen.fill(BACKGROUND_COLOR)
+                    pygame.draw.rect(screen, (0, 0, 255), (rect_position.x, rect_position.y, 50, 50))
+
+
+
+    screen.fill(BACKGROUND_COLOR)
+
+    pygame.draw.rect(screen, (0, 0, 255), (rect_position.x, rect_position.y, 50, 50))
+
+
+
+    pygame.display.flip()
+
+
+    clock.tick(60)
+
+
+
+pygame.quit()
+
+
+
+
+
